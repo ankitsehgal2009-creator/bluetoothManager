@@ -4,23 +4,51 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="#FAFAFA"
     android:padding="16dp">
 
-    <TextView
-        android:id="@+id/textViewStatus"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Status"
-        android:textSize="16sp"
-        android:padding="8dp"
-        android:background="#DDDDDD"
-        android:textColor="#000000"/>
+        android:paddingBottom="8dp">
 
-    <Button
-        android:id="@+id/buttonScan"
+        <TextView
+            android:id="@+id/textViewStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:text="Status: Scanning..."
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:background="@drawable/rounded_status_bg_blue"
+            />
+        <Button
+            android:id="@+id/buttonScan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:text="Scan"
+            android:minHeight="48dp"
+            style="@style/Widget.AppCompat.Button.Borderless.Colored"
+            android:drawableStart="@drawable/ic_refresh_24"
+            android:drawableTint="#1E88E5"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+    </RelativeLayout>
+
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Scan for Devices"
+        android:text="Available Devices"
+        android:textSize="16sp"
+        android:textColor="#616161"
+        android:textStyle="bold"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp"/>
 
@@ -30,48 +58,102 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingTop="8dp"/>
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"/>
 
     <LinearLayout
+        android:id="@+id/transmission_actions_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="8dp">
+        android:background="#FFFFFF"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="16dp">
 
-        <Button
-            android:id="@+id/button_transmit_1"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Transmit String 1"
+            android:text="Send Commands"
+            android:textSize="16sp"
+            android:textColor="#424242"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
-        <Button
-            android:id="@+id/button_transmit_2"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Transmit String 2"
-            android:layout_marginBottom="8dp"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
 
-        <Button
-            android:id="@+id/button_transmit_3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Transmit String 3"
-            android:layout_marginBottom="8dp"/>
+            <Button
+                android:id="@+id/button_transmit_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="String 1"
+                android:layout_marginEnd="8dp"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:backgroundTint="#FF9800"/>
 
-        <Button
-            android:id="@+id/button_transmit_4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Transmit String 4"
-            android:layout_marginBottom="8dp"/>
+            <Button
+                android:id="@+id/button_transmit_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="String 2"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:backgroundTint="#FF9800"/>
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/button_transmit_5"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Transmit String 5"
-            android:layout_marginBottom="8dp"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/button_transmit_3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="String 3"
+                android:layout_marginEnd="8dp"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:backgroundTint="#FFB300"/>
+
+            <Button
+                android:id="@+id/button_transmit_4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="String 4"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:backgroundTint="#FFB300"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_transmit_5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="String 5"
+                android:layout_marginEnd="8dp"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:backgroundTint="#FFC107"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>
